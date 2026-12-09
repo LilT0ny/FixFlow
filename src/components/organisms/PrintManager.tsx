@@ -73,7 +73,7 @@ export const PrintManager: React.FC<PrintManagerProps> = ({ order, isOpen, onClo
             </Button>
           </div>
           {!hasNota && (
-            <p className="text-xs text-surface-400 mt-2">
+            <p className="text-xs text-surface-500 mt-2">
               Esta orden no tiene nota de venta generada. Se genera al marcar la entrega.
             </p>
           )}

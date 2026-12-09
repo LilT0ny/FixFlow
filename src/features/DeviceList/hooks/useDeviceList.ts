@@ -275,10 +275,10 @@ export const useDeviceList = () => {
 
     try {
       // Subir la foto a Supabase Storage
-      const publicUrl = await uploadPhoto(resizedFile, order.id, stage);
+      const photoRef = await uploadPhoto(resizedFile, order.id, stage);
       
-      // Actualizar la orden con la URL de Supabase
-      const newPhotos = [...(order.repair.evidencePhotos || []), { stage, url: publicUrl }];
+      // Guardar la ruta en Storage (el bucket es privado; se firma al mostrar)
+      const newPhotos = [...(order.repair.evidencePhotos || []), { stage, url: photoRef }];
       await updateOrder(order.id, { repair: { ...order.repair, evidencePhotos: newPhotos } });
       setPhotosModal({ isOpen: true, orderToEdit: { ...order, repair: { ...order.repair, evidencePhotos: newPhotos } } });
     } catch (error) {

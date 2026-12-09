@@ -384,7 +384,7 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({ order, isOpen, o
                 <div>
                   <label className={labelClass}>{isSale ? 'Costo Total ($)' : 'Costo de mano de obra ($)'}</label>
                   <div className="relative">
-                    <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-surface-400 dark:text-gray-500" />
+                    <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-surface-500 dark:text-gray-400" />
                     <input
                       type="number"
                       min="0"
@@ -400,7 +400,7 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({ order, isOpen, o
                 <div>
                   <label className={labelClass}>Abono / Anticipo ($)</label>
                   <div className="relative">
-                    <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-surface-400 dark:text-gray-500" />
+                    <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-surface-500 dark:text-gray-400" />
                     <input
                       type="number"
                       min="0"

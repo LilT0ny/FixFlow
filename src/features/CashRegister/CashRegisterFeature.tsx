@@ -151,7 +151,7 @@ export const CashRegisterFeature: React.FC = () => {
       <div className="bg-white rounded-xl border border-surface-200 shadow-xs overflow-hidden animate-fade-in-up dark:bg-gray-900 dark:border-gray-800">
         <div className="p-4 border-b border-surface-200 flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between dark:border-gray-800">
           <div className="relative w-full lg:w-[360px] group">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-surface-400 w-4 h-4 group-focus-within:text-primary-600 transition-colors duration-150 dark:text-gray-500" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-surface-500 w-4 h-4 group-focus-within:text-primary-600 transition-colors duration-150 dark:text-gray-400" />
             <input
               type="text"
               placeholder="Filtrar por concepto..."
@@ -229,7 +229,7 @@ export const CashRegisterFeature: React.FC = () => {
                       )}
                     </div>
                     <div className="flex flex-wrap items-center gap-2 mt-1">
-                       <div className="md:hidden text-xs text-surface-400 dark:text-gray-500">
+                       <div className="md:hidden text-xs text-surface-500 dark:text-gray-400">
                           {new Date(p.date).toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit', hour12: false })}
                        </div>
                        {p.customer && (
@@ -259,7 +259,7 @@ export const CashRegisterFeature: React.FC = () => {
                     {p.saleNumber && (
                       <button
                         onClick={() => printNotaFromPayment(p, settings.printerType || '80mm', settings)}
-                        className="p-2 rounded-lg text-surface-400 hover:text-surface-900 hover:bg-surface-100 transition-colors duration-150 dark:text-gray-500 dark:hover:text-gray-100 dark:hover:bg-gray-800"
+                        className="p-2 rounded-lg text-surface-500 hover:text-surface-900 hover:bg-surface-100 transition-colors duration-150 dark:text-gray-400 dark:hover:text-gray-100 dark:hover:bg-gray-800"
                         title={`Reimprimir nota ${p.saleNumber}`}
                       >
                         <Printer className="w-4 h-4" />
@@ -272,7 +272,7 @@ export const CashRegisterFeature: React.FC = () => {
                 <tr>
                   <td colSpan={7} className="px-6 py-20 text-center">
                     <div className="w-12 h-12 bg-surface-100 rounded-full flex items-center justify-center mx-auto mb-4 dark:bg-gray-800">
-                       <Search className="w-5 h-5 text-surface-400 dark:text-gray-500" />
+                       <Search className="w-5 h-5 text-surface-500 dark:text-gray-400" />
                     </div>
                     <h4 className="text-base font-semibold text-surface-900 dark:text-gray-100">Sin movimientos</h4>
                     <p className="text-sm text-surface-500 mt-1 dark:text-gray-400">Probá con otros parámetros de búsqueda.</p>
@@ -299,7 +299,7 @@ export const CashRegisterFeature: React.FC = () => {
             <div>
               <label className="block text-xs font-medium text-surface-600 mb-1.5 dark:text-gray-400">Monto de la operación</label>
               <div className="relative group">
-                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-surface-400 text-xl group-focus-within:text-primary-600 transition-colors duration-150 dark:text-gray-500">$</span>
+                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-surface-500 text-xl group-focus-within:text-primary-600 transition-colors duration-150 dark:text-gray-400">$</span>
                 <input
                   type="number"
                   step="0.01"

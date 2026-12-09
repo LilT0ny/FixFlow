@@ -10,7 +10,7 @@ interface BuscadorListadoProps {
 export const BuscadorListado: React.FC<BuscadorListadoProps> = ({ valor, alCambiar, placeholder = "Buscar..." }) => {
   return (
     <div className="relative w-full group">
-      <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-surface-400 w-4 h-4 group-focus-within:text-primary-600 transition-colors duration-150 pointer-events-none dark:text-gray-500" />
+      <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-surface-500 w-4 h-4 group-focus-within:text-primary-600 transition-colors duration-150 pointer-events-none dark:text-gray-400" />
       <input
         type="text"
         placeholder={placeholder}

@@ -6,6 +6,8 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../hooks/useAuthSaaS';
 import { useTheme } from '../store/ThemeContext';
+import { LegalFooter } from '../components/legal/LegalFooter';
+import { SkipLink } from '../components/legal/SkipLink';
 
 /** Nav plana — Master Admin no tiene módulos ni tenant propio, a
  *  diferencia de AdminLayout (que este layout no reusa por eso). */
@@ -30,7 +32,7 @@ export const MasterAdminLayout = () => {
 
   const brandLogo = (
     <div className="w-10 h-10 flex items-center justify-center overflow-hidden rounded-lg bg-surface-900 shrink-0">
-      <Building2 className="w-5 h-5 text-white" />
+      <Building2 className="w-5 h-5 text-white" aria-hidden="true" />
     </div>
   );
 
@@ -49,9 +51,10 @@ export const MasterAdminLayout = () => {
           to={item.to}
           onClick={() => setSidebarOpen(false)}
           title={isCollapsed ? item.label : undefined}
+          aria-label={isCollapsed ? item.label : undefined}
           className={({ isActive }) => navLinkClass(isActive, isCollapsed)}
         >
-          <item.icon className="w-[18px] h-[18px] shrink-0" />
+          <item.icon className="w-[18px] h-[18px] shrink-0" aria-hidden="true" />
           {!isCollapsed && item.label}
         </NavLink>
       ))}
@@ -63,6 +66,7 @@ export const MasterAdminLayout = () => {
       <button
         onClick={toggleTheme}
         title={isCollapsed ? (theme === 'dark' ? 'Modo claro' : 'Modo oscuro') : undefined}
+        aria-label={isCollapsed ? (theme === 'dark' ? 'Modo claro' : 'Modo oscuro') : undefined}
         className={`flex items-center gap-3 py-2.5 w-full rounded-lg text-sm font-medium text-surface-500 hover:text-surface-900 hover:bg-surface-50 dark:text-gray-400 dark:hover:text-gray-100 dark:hover:bg-gray-800/60 transition-colors duration-150 ${
           isCollapsed ? 'justify-center px-0' : 'px-3'
         }`}
@@ -73,6 +77,7 @@ export const MasterAdminLayout = () => {
       <button
         onClick={logout}
         title={isCollapsed ? 'Cerrar sesión' : undefined}
+        aria-label={isCollapsed ? 'Cerrar sesión' : undefined}
         className={`flex items-center gap-3 py-2.5 w-full rounded-lg text-sm font-medium text-danger-600 hover:bg-danger-50 dark:hover:bg-red-950/30 transition-colors duration-150 ${
           isCollapsed ? 'justify-center px-0' : 'px-3'
         }`}
@@ -85,8 +90,10 @@ export const MasterAdminLayout = () => {
 
   return (
     <div className="min-h-screen bg-surface-50 font-sans text-surface-900 dark:bg-gray-950 dark:text-gray-100 flex">
+      <SkipLink />
       {/* Sidebar - Desktop */}
       <aside
+        aria-label="Menú principal"
         className={`hidden md:flex flex-col bg-white border-r border-surface-200 dark:bg-gray-900 dark:border-gray-800 fixed h-full z-10 transition-[width] duration-300 ease-out ${
           collapsed ? 'w-[76px]' : 'w-64'
         }`}
@@ -109,6 +116,8 @@ export const MasterAdminLayout = () => {
           <button
             onClick={toggleCollapsed}
             title={collapsed ? 'Expandir menú' : 'Contraer menú'}
+            aria-label={collapsed ? 'Expandir menú' : 'Contraer menú'}
+            aria-expanded={!collapsed}
             className={`flex items-center gap-3 py-2.5 w-full rounded-lg text-sm font-medium text-surface-500 hover:text-surface-900 hover:bg-surface-50 dark:text-gray-400 dark:hover:text-gray-100 dark:hover:bg-gray-800/60 transition-colors duration-150 ${
               collapsed ? 'justify-center px-0' : 'px-3'
             }`}
@@ -147,6 +156,7 @@ export const MasterAdminLayout = () => {
               onClick={toggleTheme}
               className="p-2 rounded-lg text-surface-600 hover:bg-surface-100 dark:text-gray-400 dark:hover:bg-gray-800 transition-colors duration-150"
               title={theme === 'dark' ? 'Modo claro' : 'Modo oscuro'}
+              aria-label={theme === 'dark' ? 'Activar modo claro' : 'Activar modo oscuro'}
             >
               {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </button>
@@ -154,6 +164,9 @@ export const MasterAdminLayout = () => {
               onClick={() => setSidebarOpen(true)}
               className="p-2 rounded-lg text-surface-600 hover:bg-surface-100 dark:text-gray-400 dark:hover:bg-gray-800 transition-colors duration-150"
               title="Abrir menú"
+              aria-label="Abrir menú"
+              aria-expanded={sidebarOpen}
+              aria-controls="menu-movil"
             >
               <Menu className="h-5 w-5" />
             </button>
@@ -169,7 +182,11 @@ export const MasterAdminLayout = () => {
         )}
 
         {/* Sidebar - Mobile */}
-        <aside className={`fixed inset-y-0 left-0 w-72 bg-white border-r border-surface-200 dark:bg-gray-900 dark:border-gray-800 z-40 flex flex-col transform transition-transform duration-300 ease-out md:hidden ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+        <aside
+          id="menu-movil"
+          aria-label="Menú principal"
+          inert={!sidebarOpen}
+          className={`fixed inset-y-0 left-0 w-72 bg-white border-r border-surface-200 dark:bg-gray-900 dark:border-gray-800 z-40 flex flex-col transform transition-transform duration-300 ease-out md:hidden ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
           <div className="p-4 pb-6 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0">
               {brandLogo}
@@ -184,6 +201,7 @@ export const MasterAdminLayout = () => {
               onClick={() => setSidebarOpen(false)}
               className="p-2 rounded-lg text-surface-500 hover:bg-surface-100 dark:text-gray-400 dark:hover:bg-gray-800 transition-colors duration-150 shrink-0"
               title="Cerrar menú"
+              aria-label="Cerrar menú"
             >
               <X className="w-5 h-5" />
             </button>
@@ -193,7 +211,7 @@ export const MasterAdminLayout = () => {
           {logoutButton(false)}
         </aside>
 
-        <main key={location.pathname} className="animate-fade-in-up">
+        <main id="contenido" tabIndex={-1} key={location.pathname} className="flex-1 animate-fade-in-up outline-none">
           {user && (
             <div className="hidden md:flex justify-end mb-2">
               <p className="text-xs text-surface-500 dark:text-gray-400">
@@ -203,6 +221,7 @@ export const MasterAdminLayout = () => {
           )}
           <Outlet />
         </main>
+        <LegalFooter className="mt-12 border-t border-surface-200 pt-6 dark:border-gray-800" />
       </div>
     </div>
   );

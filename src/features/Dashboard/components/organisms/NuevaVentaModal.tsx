@@ -245,9 +245,9 @@ export const NuevaVentaModal: React.FC<NuevaVentaModalProps> = ({ isOpen, onClos
                   descripción: así el campo de texto nunca se achica ni se
                   corta, sin importar cuánto escribas en los otros campos. */}
               <div className="hidden sm:grid grid-cols-[3.5rem_minmax(0,1fr)_6.5rem_2.75rem] gap-2 px-0.5 mb-1.5">
-                <span className="text-[10px] font-medium text-surface-400 uppercase tracking-wide text-center dark:text-gray-500">Cant.</span>
-                <span className="text-[10px] font-medium text-surface-400 uppercase tracking-wide dark:text-gray-500">Descripción</span>
-                <span className="text-[10px] font-medium text-surface-400 uppercase tracking-wide text-right dark:text-gray-500">Precio</span>
+                <span className="text-[10px] font-medium text-surface-500 uppercase tracking-wide text-center dark:text-gray-400">Cant.</span>
+                <span className="text-[10px] font-medium text-surface-500 uppercase tracking-wide dark:text-gray-400">Descripción</span>
+                <span className="text-[10px] font-medium text-surface-500 uppercase tracking-wide text-right dark:text-gray-400">Precio</span>
                 <span />
               </div>
               <div className="space-y-2">
@@ -312,7 +312,7 @@ export const NuevaVentaModal: React.FC<NuevaVentaModalProps> = ({ isOpen, onClos
                       type="button"
                       onClick={() => removeItem(item.id)}
                       disabled={items.length === 1}
-                      className="h-[42px] w-[42px] shrink-0 flex items-center justify-center text-surface-400 hover:text-danger-600 hover:bg-danger-50 rounded-lg transition-colors duration-150 disabled:opacity-30 disabled:pointer-events-none dark:text-gray-500 dark:hover:text-red-400 dark:hover:bg-red-950/30"
+                      className="h-[42px] w-[42px] shrink-0 flex items-center justify-center text-surface-500 hover:text-danger-600 hover:bg-danger-50 rounded-lg transition-colors duration-150 disabled:opacity-30 disabled:pointer-events-none dark:text-gray-400 dark:hover:text-red-400 dark:hover:bg-red-950/30"
                       title="Quitar ítem"
                     >
                       <Trash2 className="w-4 h-4" />

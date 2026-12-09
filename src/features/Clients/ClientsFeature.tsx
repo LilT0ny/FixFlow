@@ -135,14 +135,14 @@ export const ClientsFeature: React.FC = () => {
                     <div className="flex justify-end gap-1">
                       <button
                         onClick={() => handleEdit(client)}
-                        className="p-2 text-surface-400 hover:text-surface-900 hover:bg-surface-100 rounded-lg transition-colors duration-150 dark:text-gray-500 dark:hover:text-gray-100 dark:hover:bg-gray-800"
+                        className="p-2 text-surface-500 hover:text-surface-900 hover:bg-surface-100 rounded-lg transition-colors duration-150 dark:text-gray-400 dark:hover:text-gray-100 dark:hover:bg-gray-800"
                         title="Editar"
                       >
                         <Edit className="w-4 h-4" />
                       </button>
                       <button
                         onClick={() => handleDelete(client.id)}
-                        className="p-2 text-surface-400 hover:text-danger-600 hover:bg-danger-50 rounded-lg transition-colors duration-150 dark:text-gray-500 dark:hover:text-red-400 dark:hover:bg-red-950/30"
+                        className="p-2 text-surface-500 hover:text-danger-600 hover:bg-danger-50 rounded-lg transition-colors duration-150 dark:text-gray-400 dark:hover:text-red-400 dark:hover:bg-red-950/30"
                         title="Eliminar"
                       >
                         <Trash2 className="w-4 h-4" />

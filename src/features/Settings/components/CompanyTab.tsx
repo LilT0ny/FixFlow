@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Building2, ImageIcon, Save, CheckCircle2, Loader2 } from 'lucide-react';
 import { useSettings } from '../../../hooks/useSettings';
 import { useToast } from '../../../store/ToastContext';
+import { compressImage } from '../../../utils/compressImage';
 
 export const CompanyTab: React.FC = () => {
   const { settings, updateSettings, isSettingsLoading } = useSettings();
@@ -33,9 +34,12 @@ export const CompanyTab: React.FC = () => {
     }
   };
 
-  const handleLogoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) {
+  const handleLogoChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const original = e.target.files?.[0];
+    if (original) {
+      // El logo se guarda como data URL y viaja en cada pantalla y ticket:
+      // se reduce a 512 px en WebP (conserva transparencia).
+      const file = await compressImage(original, 512, 0.9, 'image/webp');
       const reader = new FileReader();
       reader.onloadend = () => {
         setFormData({ ...formData, logo: reader.result as string });
@@ -107,16 +111,16 @@ export const CompanyTab: React.FC = () => {
               ilegibles. */}
           <div className="w-full aspect-square max-w-[180px] mx-auto bg-white rounded-lg flex items-center justify-center overflow-hidden border border-surface-200 dark:border-gray-700">
             {formData.logo ? (
-              <img src={formData.logo} alt="Logo" className="w-full h-full object-contain p-3" />
+              <img src={formData.logo} alt="Vista previa del logo del taller" className="w-full h-full object-contain p-3" />
             ) : (
-              <ImageIcon className="w-10 h-10 text-surface-300" />
+              <ImageIcon className="w-10 h-10 text-surface-300" aria-hidden="true" />
             )}
           </div>
           <div className="text-center">
-            <input type="file" id="logo-upload" className="hidden" accept="image/*" onChange={handleLogoChange} />
+            <input type="file" id="logo-upload" className="peer sr-only" accept="image/*" onChange={handleLogoChange} />
             <label
               htmlFor="logo-upload"
-              className="cursor-pointer inline-flex px-3 py-2 bg-white border border-surface-300 rounded-lg text-sm font-medium text-surface-700 hover:bg-surface-50 transition-colors duration-150 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-700"
+              className="cursor-pointer inline-flex px-3 py-2 bg-white border border-surface-300 rounded-lg text-sm font-medium text-surface-700 hover:bg-surface-50 peer-focus-visible:ring-2 peer-focus-visible:ring-primary-500 transition-colors duration-150 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-700"
             >
               Seleccionar imagen
             </label>

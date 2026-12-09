@@ -3,6 +3,8 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { useAppContext } from '../store/AppContext';
 import { supabase } from '../lib/supabase';
 import { Lock, Mail, ArrowRight, AlertCircle, Eye, EyeOff, CheckCircle, Loader2, ChevronLeft } from 'lucide-react';
+import { usePageMeta } from '../hooks/usePageMeta';
+import { LegalFooter } from '../components/legal/LegalFooter';
 
 export const Login = () => {
   const [email, setEmail] = useState('');
@@ -18,6 +20,8 @@ export const Login = () => {
   const [mode, setMode] = useState<'login' | 'forgot' | 'forgot-sent'>('login');
   const [forgotLoading, setForgotLoading] = useState(false);
   const [forgotError, setForgotError] = useState('');
+
+  usePageMeta('Iniciar sesión', 'Ingresá a FixFlow, el sistema de gestión para talleres de reparación: órdenes, avisos por WhatsApp, caja y reportes.');
 
   // Redirect if already authenticated
   useEffect(() => {
@@ -84,7 +88,7 @@ export const Login = () => {
           {/* Logo compacto — solo visible cuando el panel derecho está oculto */}
           <div className="lg:hidden flex items-center gap-3 mb-10">
             <div className="w-11 h-11 flex items-center justify-center overflow-hidden">
-              <img src="/FixFlowIsologo.svg" alt="FixFlow Logo" className="w-full h-full object-contain" />
+              <img src="/logo-isologo.webp" alt="" width={44} height={44} className="w-full h-full object-contain" />
             </div>
             <span className="text-lg font-semibold tracking-tight text-surface-900 dark:text-gray-100">
               Fix<span className="text-primary-600 dark:text-blue-400">Flow</span>
@@ -132,7 +136,7 @@ export const Login = () => {
               <div>
                 <label htmlFor="forgot-email" className="block text-sm font-medium text-surface-700 mb-1.5 dark:text-gray-300">Correo</label>
                 <div className="relative group">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none transition-colors duration-150 group-focus-within:text-primary-600 text-surface-400 dark:text-gray-500 dark:group-focus-within:text-blue-400">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none transition-colors duration-150 group-focus-within:text-primary-600 text-surface-500 dark:text-gray-400 dark:group-focus-within:text-blue-400">
                     <Mail className="h-4 w-4" />
                   </div>
                   <input
@@ -186,7 +190,7 @@ export const Login = () => {
             <div>
               <label htmlFor="email" className="block text-sm font-medium text-surface-700 mb-1.5 dark:text-gray-300">Correo</label>
               <div className="relative group">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none transition-colors duration-150 group-focus-within:text-primary-600 text-surface-400 dark:text-gray-500 dark:group-focus-within:text-blue-400">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none transition-colors duration-150 group-focus-within:text-primary-600 text-surface-500 dark:text-gray-400 dark:group-focus-within:text-blue-400">
                   <Mail className="h-4 w-4" />
                 </div>
                 <input
@@ -215,7 +219,7 @@ export const Login = () => {
                 </button>
               </div>
               <div className="relative group">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none transition-colors duration-150 group-focus-within:text-primary-600 text-surface-400 dark:text-gray-500 dark:group-focus-within:text-blue-400">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none transition-colors duration-150 group-focus-within:text-primary-600 text-surface-500 dark:text-gray-400 dark:group-focus-within:text-blue-400">
                   <Lock className="h-4 w-4" />
                 </div>
                 <input
@@ -232,8 +236,9 @@ export const Login = () => {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-surface-400 hover:text-surface-600 transition-colors duration-150 dark:text-gray-500 dark:hover:text-gray-300"
-                  tabIndex={-1}
+                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-surface-500 hover:text-surface-600 transition-colors duration-150 dark:text-gray-400 dark:hover:text-gray-300"
+                  aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                  aria-pressed={showPassword}
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
@@ -267,9 +272,7 @@ export const Login = () => {
           </form>
           )}
 
-          <p className="mt-10 text-xs text-surface-400 dark:text-gray-600">
-            © {new Date().getFullYear()} FixFlow. Todos los derechos reservados.
-          </p>
+          <LegalFooter className="mt-10" />
         </div>
       </div>
 
@@ -278,15 +281,17 @@ export const Login = () => {
         <div className="flex flex-col items-center text-center animate-fade-in">
           <div className="w-32 h-32 bg-white rounded-2xl flex items-center justify-center p-5 mb-8">
             <img
-              src="/FixFlowIsologo.svg"
-              alt="FixFlow Logo"
+              src="/logo-isologo.webp"
+              alt="Logo de FixFlow"
+              width={88}
+              height={88}
               className="w-full h-full object-contain"
             />
           </div>
           <h2 className="text-3xl font-semibold tracking-tight text-white">
             Fix<span className="text-primary-400">Flow</span>
           </h2>
-          <p className="mt-2 text-sm text-surface-400">
+          <p className="mt-2 text-sm text-surface-300">
             Gestión integral para tu taller
           </p>
 

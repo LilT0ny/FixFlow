@@ -6,6 +6,7 @@ import { useToast } from '../../store/ToastContext';
 import { CreateTenantModal } from './CreateTenantModal';
 import { EditTenantModal } from './EditTenantModal';
 import { TenantUsersModal } from './TenantUsersModal';
+import { DeletionRequestsPanel } from './DeletionRequestsPanel';
 import type { Tenant } from '../../services/SaaSAuthService';
 
 const PLAN_COLORS: Record<string, string> = {
@@ -65,6 +66,8 @@ export const MasterAdminDashboard = () => {
         </button>
       </PageHeader>
 
+      <DeletionRequestsPanel />
+
       {/* Stats bar */}
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 animate-fade-in-up">
         <div className="bg-white rounded-xl p-4 border border-gray-200 shadow-xs dark:bg-gray-900 dark:border-gray-800">
@@ -111,7 +114,7 @@ export const MasterAdminDashboard = () => {
                       </div>
                       <div className="flex-1 min-w-0">
                         <h3 className="text-sm font-semibold text-gray-900 truncate dark:text-gray-100">{tenant.nombre_empresa}</h3>
-                        <p className="text-xs text-gray-400 mt-0.5 font-mono dark:text-gray-500">{tenant.slug}</p>
+                        <p className="text-xs text-gray-500 mt-0.5 font-mono dark:text-gray-400">{tenant.slug}</p>
                       </div>
                     </div>
                     <div className="flex items-center gap-1 shrink-0 ml-2">
@@ -156,7 +159,7 @@ export const MasterAdminDashboard = () => {
                   {tenant.activo && (
                     <button
                       onClick={() => handleDeleteTenant(tenant.id)}
-                      className="px-3 py-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors duration-150 dark:text-gray-500 dark:hover:text-red-400 dark:hover:bg-red-950/40"
+                      className="px-3 py-2 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors duration-150 dark:text-gray-400 dark:hover:text-red-400 dark:hover:bg-red-950/40"
                       title="Desactivar taller"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -172,7 +175,7 @@ export const MasterAdminDashboard = () => {
         {!loading && tenants.length === 0 && (
           <div className="bg-gray-50/50 rounded-xl border border-dashed border-gray-300 p-16 text-center animate-scale-in dark:bg-gray-900/40 dark:border-gray-700">
             <div className="inline-flex w-12 h-12 items-center justify-center bg-gray-100 rounded-full mb-4 dark:bg-gray-800">
-              <Building2 className="w-5 h-5 text-gray-400 dark:text-gray-500" />
+              <Building2 className="w-5 h-5 text-gray-500 dark:text-gray-400" />
             </div>
             <h3 className="text-base font-semibold text-gray-900 mb-1 dark:text-gray-100">No hay talleres aún</h3>
             <p className="text-gray-500 text-sm mb-6 dark:text-gray-400">Creá tu primer cliente para que empiece a usar FixFlow</p>

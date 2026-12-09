@@ -204,7 +204,7 @@ export const TenantUsersModal = ({ tenant, onClose }: Props) => {
             <Loader2 className="w-6 h-6 animate-spin text-primary-500" />
           </div>
         ) : users.length === 0 ? (
-          <div className="text-center py-8 text-surface-400 dark:text-gray-600">
+          <div className="text-center py-8 text-surface-500 dark:text-gray-400">
             <User className="w-10 h-10 mx-auto mb-2 opacity-40" />
             <p className="text-sm">No hay usuarios aún</p>
           </div>
@@ -280,7 +280,7 @@ export const TenantUsersModal = ({ tenant, onClose }: Props) => {
                     <button
                       onClick={() => startEdit(u)}
                       title="Editar"
-                      className="p-2 rounded-lg text-surface-400 hover:bg-surface-100 hover:text-surface-700 transition-colors duration-150 dark:text-gray-500 dark:hover:bg-gray-800 dark:hover:text-gray-300"
+                      className="p-2 rounded-lg text-surface-500 hover:bg-surface-100 hover:text-surface-700 transition-colors duration-150 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-300"
                     >
                       <Pencil className="w-4 h-4" />
                     </button>

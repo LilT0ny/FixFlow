@@ -1,8 +1,26 @@
-import React, { useRef, useState, useCallback } from 'react';
+import React, { useRef, useState, useCallback, useEffect } from 'react';
 import { Camera, Upload, X, Trash2, ZoomIn } from 'lucide-react';
 import type { EvidencePhoto } from '../../../../types';
 import { Modal, ModalHeader, ModalBody, ModalFooter } from '../../../../components/molecules/Modal';
 import { useToast } from '../../../../store/ToastContext';
+import { getPhotoDisplayUrls } from '../../../../services/StorageService';
+
+/** Las fotos se guardan como rutas de un bucket privado: se firman al mostrarlas. */
+function useDisplayUrls(refs: string[]): Record<string, string> {
+  const [urls, setUrls] = useState<Record<string, string>>({});
+  const key = refs.join('\n');
+
+  useEffect(() => {
+    if (!key) return;
+    let cancelled = false;
+    getPhotoDisplayUrls(key.split('\n'))
+      .then(res => { if (!cancelled) setUrls(prev => ({ ...prev, ...res })); })
+      .catch(err => console.error('No se pudieron cargar las fotos:', err));
+    return () => { cancelled = true; };
+  }, [key]);
+
+  return urls;
+}
 
 interface EvidencePhotosModalProps {
   isOpen: boolean;
@@ -35,6 +53,7 @@ export const EvidencePhotosModal: React.FC<EvidencePhotosModalProps> = ({
   const [stream, setStream]           = useState<MediaStream | null>(null);
   const [lightboxUrl, setLightboxUrl] = useState<string | null>(null);
   const [isCapturing, setIsCapturing] = useState(false);
+  const displayUrls = useDisplayUrls(isOpen ? photos.map(p => p.url) : []);
 
   const openCamera = useCallback(async (stage: Stage) => {
     try {
@@ -108,7 +127,7 @@ export const EvidencePhotosModal: React.FC<EvidencePhotosModalProps> = ({
                     <span className={`w-2 h-2 rounded-full ${dot}`} />
                     <span className="text-sm font-medium text-surface-900 dark:text-gray-100">{label}</span>
                     {stagePhotos.length > 0 && (
-                      <span className="text-xs text-surface-400 dark:text-gray-500">({stagePhotos.length})</span>
+                      <span className="text-xs text-surface-500 dark:text-gray-400">({stagePhotos.length})</span>
                     )}
                   </div>
                   <div className="flex gap-1.5">
@@ -141,24 +160,24 @@ export const EvidencePhotosModal: React.FC<EvidencePhotosModalProps> = ({
                   <div className="grid grid-cols-3 gap-2">
                     {stagePhotos.map((photo, idx) => (
                       <div key={idx} className="relative group aspect-square rounded-lg overflow-hidden border border-surface-200 bg-surface-50 dark:border-gray-800 dark:bg-gray-900/60">
-                        <img
-                          src={photo.url}
+                        {displayUrls[photo.url] && <img
+                          src={displayUrls[photo.url]}
                           alt={`${label} ${idx + 1}`}
                           className="w-full h-full object-cover"
-                        />
+                        />}
                         {/* Acciones: siempre visibles en táctil, con hover en desktop */}
-                        <div className="absolute inset-x-0 bottom-0 flex justify-end gap-1 p-1.5 bg-gradient-to-t from-black/50 to-transparent sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-150">
+                        <div className="absolute inset-x-0 bottom-0 flex justify-end gap-1 p-1.5 bg-gradient-to-t from-black/50 to-transparent sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 transition-opacity duration-150">
                           <button
-                            onClick={() => setLightboxUrl(photo.url)}
+                            onClick={() => setLightboxUrl(displayUrls[photo.url] ?? null)}
                             className="p-1.5 bg-white/90 rounded-md hover:bg-white transition-colors duration-150"
-                            title="Ampliar"
+                            title="Ampliar" aria-label={`Ampliar ${label} ${idx + 1}`}
                           >
                             <ZoomIn className="w-3.5 h-3.5 text-surface-700" />
                           </button>
                           <button
                             onClick={() => onDelete(photos.indexOf(photo))}
                             className="p-1.5 bg-white/90 rounded-md hover:bg-danger-50 transition-colors duration-150"
-                            title="Eliminar"
+                            title="Eliminar" aria-label={`Eliminar ${label} ${idx + 1}`}
                           >
                             <Trash2 className="w-3.5 h-3.5 text-danger-600" />
                           </button>
@@ -169,7 +188,7 @@ export const EvidencePhotosModal: React.FC<EvidencePhotosModalProps> = ({
                 ) : (
                   <button
                     onClick={() => fileInputRefs.current[key]?.click()}
-                    className="w-full flex items-center justify-center gap-2 py-5 rounded-lg border border-dashed border-surface-300 text-sm text-surface-400 hover:border-surface-400 hover:text-surface-600 transition-colors duration-150 dark:border-gray-700 dark:text-gray-500 dark:hover:border-gray-600 dark:hover:text-gray-300"
+                    className="w-full flex items-center justify-center gap-2 py-5 rounded-lg border border-dashed border-surface-300 text-sm text-surface-500 hover:border-surface-400 hover:text-surface-600 transition-colors duration-150 dark:border-gray-700 dark:text-gray-400 dark:hover:border-gray-600 dark:hover:text-gray-300"
                   >
                     <Upload className="w-4 h-4" />
                     Agregar foto
@@ -197,7 +216,7 @@ export const EvidencePhotosModal: React.FC<EvidencePhotosModalProps> = ({
             <span className="text-white font-medium text-sm">
               Foto: {STAGES.find(s => s.key === cameraStage)?.label}
             </span>
-            <button onClick={closeCamera} className="p-2 rounded-full bg-white/20">
+            <button onClick={closeCamera} className="p-2 rounded-full bg-white/20" aria-label="Cerrar cámara">
               <X className="w-5 h-5 text-white" />
             </button>
           </div>
@@ -215,6 +234,7 @@ export const EvidencePhotosModal: React.FC<EvidencePhotosModalProps> = ({
             <button
               onClick={capturePhoto}
               disabled={isCapturing}
+              aria-label="Tomar foto"
               className="w-20 h-20 rounded-full bg-white flex items-center justify-center shadow-2xl active:scale-95 transition-transform disabled:opacity-50"
             >
               <div className="w-16 h-16 rounded-full border-4 border-gray-300 bg-white" />
@@ -232,6 +252,7 @@ export const EvidencePhotosModal: React.FC<EvidencePhotosModalProps> = ({
           <button
             onClick={() => setLightboxUrl(null)}
             className="absolute top-4 right-4 p-2 bg-white/20 rounded-full"
+            aria-label="Cerrar vista ampliada"
           >
             <X className="w-6 h-6 text-white" />
           </button>
