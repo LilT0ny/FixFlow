@@ -18,6 +18,13 @@ export function usePageMeta(title: string, description: string = DEFAULT_DESCRIP
       document.head.appendChild(meta);
     }
     meta.content = description;
+    // Al salir de la pantalla se restauran los valores por defecto: las
+    // pantallas internas no definen título propio y si no heredarían, por
+    // ejemplo, "Iniciar sesión".
+    return () => {
+      document.title = 'FixFlow';
+      meta!.content = DEFAULT_DESCRIPTION;
+    };
   }, [title, description]);
 
   useEffect(() => {

@@ -44,6 +44,12 @@ export const LegalConsentGate = ({
 
   useEffect(() => { verificar(); }, [verificar]);
 
+  useEffect(() => {
+    if (estado !== 'pendiente') return;
+    document.title = 'Aceptar términos · FixFlow';
+    return () => { document.title = 'FixFlow'; };
+  }, [estado]);
+
   if (estado === 'aceptado') return <>{children}</>;
 
   if (estado === 'cargando') {
