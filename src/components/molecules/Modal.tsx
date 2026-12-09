@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { cn } from '../../lib/cn';
@@ -10,6 +10,9 @@ interface ModalProps {
   size?: 'sm' | 'md' | 'lg' | 'xl';
   children: React.ReactNode;
 }
+
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 const SIZE_CLASS: Record<NonNullable<ModalProps['size']>, string> = {
   sm: 'sm:max-w-sm',
@@ -45,6 +48,36 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, size = 'md', chil
     return () => window.removeEventListener('keydown', handler);
   }, [isOpen, onClose]);
 
+  // Foco: entra al abrir, queda atrapado con Tab y vuelve al cerrar.
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!isOpen) return;
+    const previous = document.activeElement as HTMLElement | null;
+    const dialog = dialogRef.current;
+    const focusables = () =>
+      Array.from(dialog?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? []).filter(el => el.offsetParent !== null);
+
+    if (dialog && !dialog.contains(document.activeElement)) {
+      const first = focusables().find(el => !el.closest('[data-modal-close]'));
+      (first ?? dialog).focus();
+    }
+
+    const trap = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab' || !dialog) return;
+      const items = focusables();
+      if (items.length === 0) { e.preventDefault(); return; }
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    };
+    document.addEventListener('keydown', trap);
+    return () => {
+      document.removeEventListener('keydown', trap);
+      previous?.focus?.();
+    };
+  }, [isOpen]);
+
   if (!isOpen) return null;
 
   return createPortal(
@@ -56,6 +89,8 @@ export const Modal: React.FC<ModalProps> = ({ isOpen, onClose, size = 'md', chil
         className={`bg-white w-full rounded-t-2xl sm:rounded-xl ${SIZE_CLASS[size]} max-h-[92dvh] flex flex-col shadow-lg border border-surface-200 animate-fade-in-up overflow-hidden dark:bg-gray-900 dark:border-gray-800`}
         role="dialog"
         aria-modal="true"
+        ref={dialogRef}
+        tabIndex={-1}
       >
         {/* Handle visual — solo bottom-sheet en móvil */}
         <div className="sm:hidden flex justify-center pt-2.5 shrink-0">
@@ -96,10 +131,12 @@ export const ModalHeader: React.FC<ModalHeaderProps> = ({
       type="button"
       onClick={onClose}
       disabled={closeDisabled}
-      className="p-2 rounded-lg text-surface-400 hover:text-surface-900 hover:bg-surface-100 dark:text-gray-500 dark:hover:text-gray-100 dark:hover:bg-gray-800 transition-colors duration-150 shrink-0 disabled:opacity-50"
+      className="p-2 rounded-lg text-surface-500 hover:text-surface-900 hover:bg-surface-100 dark:text-gray-400 dark:hover:text-gray-100 dark:hover:bg-gray-800 transition-colors duration-150 shrink-0 disabled:opacity-50"
       title="Cerrar"
+      aria-label="Cerrar"
+      data-modal-close
     >
-      <X className="w-5 h-5" />
+      <X className="w-5 h-5" aria-hidden="true" />
     </button>
   </div>
 );

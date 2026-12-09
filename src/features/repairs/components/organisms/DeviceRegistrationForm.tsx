@@ -173,12 +173,12 @@ export const DeviceRegistrationForm = ({ onSave, isSubmitting }: TitleProps) => 
                       ? 'bg-surface-900 border-surface-900 text-white dark:bg-gray-100 dark:border-gray-100 dark:text-gray-900'
                       : isCurrent
                         ? 'bg-white border-surface-900 text-surface-900 dark:bg-gray-900 dark:border-gray-100 dark:text-gray-100'
-                        : 'bg-white border-surface-200 text-surface-300 dark:bg-gray-900 dark:border-gray-800 dark:text-gray-600'
+                        : 'bg-white border-surface-200 text-surface-300 dark:bg-gray-900 dark:border-gray-800 dark:text-gray-400'
                   }`}>
                     {isDone ? <Check className="w-4 h-4" /> : <s.icon className="w-4 h-4" />}
                   </span>
                   <span className={`text-sm font-medium hidden sm:block ${
-                    isCurrent ? 'text-surface-900 dark:text-gray-100' : isDone ? 'text-surface-600 dark:text-gray-400' : 'text-surface-300 dark:text-gray-600'
+                    isCurrent ? 'text-surface-900 dark:text-gray-100' : isDone ? 'text-surface-600 dark:text-gray-400' : 'text-surface-300 dark:text-gray-400'
                   }`}>
                     {s.label}
                   </span>
@@ -217,7 +217,7 @@ export const DeviceRegistrationForm = ({ onSave, isSubmitting }: TitleProps) => 
                   </div>
                 )}
               </div>
-              <p className="text-xs text-surface-400 mt-1.5 dark:text-gray-500">
+              <p className="text-xs text-surface-500 mt-1.5 dark:text-gray-400">
                 Si el cliente ya existe, sus datos se completan automáticamente.
               </p>
             </FormField>
@@ -373,7 +373,7 @@ export const DeviceRegistrationForm = ({ onSave, isSubmitting }: TitleProps) => 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <FormField label="Costo de mano de obra ($)" error={touched.costoEstimado ? errors.costoEstimado : undefined}>
                 <div className="relative">
-                  <div className="absolute left-4 top-1/2 -translate-y-1/2 text-surface-400 font-bold dark:text-gray-500">$</div>
+                  <div className="absolute left-4 top-1/2 -translate-y-1/2 text-surface-500 font-bold dark:text-gray-400">$</div>
                   <Input
                     type="number"
                     min="0"
@@ -389,7 +389,7 @@ export const DeviceRegistrationForm = ({ onSave, isSubmitting }: TitleProps) => 
               </FormField>
               <FormField label="Abono inicial ($)" error={touched.abonoInicial ? errors.abonoInicial : undefined}>
                 <div className="relative">
-                  <div className="absolute left-4 top-1/2 -translate-y-1/2 text-surface-400 font-bold dark:text-gray-500">$</div>
+                  <div className="absolute left-4 top-1/2 -translate-y-1/2 text-surface-500 font-bold dark:text-gray-400">$</div>
                   <Input
                     type="number"
                     min="0"
@@ -431,7 +431,7 @@ export const DeviceRegistrationForm = ({ onSave, isSubmitting }: TitleProps) => 
                       <button
                         type="button"
                         onClick={() => removeRepuesto(idx)}
-                        className="p-1.5 text-surface-400 hover:text-danger-600 hover:bg-danger-50 rounded-lg transition-colors duration-150 dark:text-gray-500 dark:hover:text-red-400 dark:hover:bg-red-950/30"
+                        className="p-1.5 text-surface-500 hover:text-danger-600 hover:bg-danger-50 rounded-lg transition-colors duration-150 dark:text-gray-400 dark:hover:text-red-400 dark:hover:bg-red-950/30"
                         title="Quitar"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -449,7 +449,7 @@ export const DeviceRegistrationForm = ({ onSave, isSubmitting }: TitleProps) => 
                   <span className="block text-xs text-white/50 mb-1">Total</span>
                   <span className="text-lg font-semibold tracking-tight">${total.toFixed(2)}</span>
                   {totalRepuestos > 0 && (
-                    <span className="block text-[11px] text-white/40 mt-0.5">
+                    <span className="block text-[11px] text-white/60 mt-0.5">
                       M.O. ${totalManoObra.toFixed(2)} + Rep. ${totalRepuestos.toFixed(2)}
                     </span>
                   )}
@@ -492,7 +492,7 @@ export const DeviceRegistrationForm = ({ onSave, isSubmitting }: TitleProps) => 
             disabled={(step < 3 && isNextDisabled) || (step === 3 && (isSaveDisabled || isSubmitting))}
             className={`px-8 h-11 rounded-lg text-sm font-medium transition-all duration-150 active:scale-[0.98] flex items-center justify-center gap-2 ${
               ((step < 3 && isNextDisabled) || (step === 3 && (isSaveDisabled || isSubmitting)))
-                ? 'bg-surface-100 text-surface-400 cursor-not-allowed dark:bg-gray-800 dark:text-gray-600'
+                ? 'bg-surface-100 text-surface-500 cursor-not-allowed dark:bg-gray-800 dark:text-gray-400'
                 : 'bg-surface-900 text-white hover:bg-surface-800'
             }`}
           >

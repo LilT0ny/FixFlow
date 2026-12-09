@@ -43,7 +43,7 @@ export const GeneratedPasswordField = ({ password, onRegenerate, label = 'Contra
           </button>
         )}
       </div>
-      <p className="text-[11px] text-surface-400 dark:text-gray-500">Copiala y compartila con la persona. Va a tener que cambiarla en su primer ingreso.</p>
+      <p className="text-[11px] text-surface-500 dark:text-gray-400">Copiala y compartila con la persona. Va a tener que cambiarla en su primer ingreso.</p>
     </div>
   );
 };

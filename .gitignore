@@ -37,3 +37,6 @@ migration/
 
 # Documentation and Business Logic
 /Informacion y contexto del sistema/
+
+# Generado en cada build (scripts/generate-licenses.mjs)
+public/licencias-terceros.txt

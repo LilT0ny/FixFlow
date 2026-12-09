@@ -94,7 +94,7 @@ export const UsersTab = () => {
           <Loader2 className="w-6 h-6 animate-spin text-primary-500" />
         </div>
       ) : members.length === 0 ? (
-        <div className="text-center py-10 text-surface-400 dark:text-gray-600">
+        <div className="text-center py-10 text-surface-500 dark:text-gray-400">
           <User className="w-10 h-10 mx-auto mb-2 opacity-40" />
           <p className="text-sm">No hay usuarios aún</p>
         </div>
@@ -164,14 +164,14 @@ export const UsersTab = () => {
                     <button
                       onClick={() => startEdit(m)}
                       title="Editar"
-                      className="p-2 rounded-lg text-surface-400 hover:bg-surface-100 hover:text-surface-700 transition-colors duration-150 dark:text-gray-500 dark:hover:bg-gray-800 dark:hover:text-gray-300"
+                      className="p-2 rounded-lg text-surface-500 hover:bg-surface-100 hover:text-surface-700 transition-colors duration-150 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-300"
                     >
                       <Pencil className="w-4 h-4" />
                     </button>
                     <button
                       onClick={() => setPermissionsFor(m)}
                       title="Permisos de vistas"
-                      className="p-2 rounded-lg text-surface-400 hover:bg-primary-50 hover:text-primary-600 transition-colors duration-150 dark:text-gray-500 dark:hover:bg-blue-950/40 dark:hover:text-blue-400"
+                      className="p-2 rounded-lg text-surface-500 hover:bg-primary-50 hover:text-primary-600 transition-colors duration-150 dark:text-gray-400 dark:hover:bg-blue-950/40 dark:hover:text-blue-400"
                     >
                       <ShieldCheck className="w-4 h-4" />
                     </button>
@@ -190,7 +190,7 @@ export const UsersTab = () => {
                       onClick={() => handleDelete(m)}
                       disabled={deletingId === m.id}
                       title="Eliminar definitivamente"
-                      className="p-2 rounded-lg text-surface-400 hover:bg-danger-50 hover:text-danger-600 transition-colors duration-150 disabled:opacity-50 dark:text-gray-500 dark:hover:bg-red-950/40 dark:hover:text-red-400"
+                      className="p-2 rounded-lg text-surface-500 hover:bg-danger-50 hover:text-danger-600 transition-colors duration-150 disabled:opacity-50 dark:text-gray-400 dark:hover:bg-red-950/40 dark:hover:text-red-400"
                     >
                       {deletingId === m.id ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
                     </button>

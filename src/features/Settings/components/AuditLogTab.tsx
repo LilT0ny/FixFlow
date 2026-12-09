@@ -90,7 +90,7 @@ export const AuditLogTab: React.FC = () => {
                       onClick={() => setExpandedId(isExpanded ? null : entry.id)}
                       className="cursor-pointer hover:bg-surface-50 transition-colors duration-150 dark:hover:bg-gray-800/60"
                     >
-                      <td className="px-4 md:px-6 py-3.5 text-surface-400 dark:text-gray-500">
+                      <td className="px-4 md:px-6 py-3.5 text-surface-500 dark:text-gray-400">
                         {isExpanded ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
                       </td>
                       <td className="px-4 md:px-6 py-3.5">

@@ -74,7 +74,7 @@ export const TablaOrdenes: React.FC<TablaOrdenesProps> = ({
                     <span className="font-mono text-xs font-medium px-2 py-1 rounded-md bg-surface-100 text-surface-700 dark:bg-gray-800 dark:text-gray-300">
                       {order.orderNumber}
                     </span>
-                    <p className="text-xs text-surface-400 mt-1.5 dark:text-gray-500">
+                    <p className="text-xs text-surface-500 mt-1.5 dark:text-gray-400">
                       {new Date(order.createdAt).toLocaleDateString('es-EC', { day: '2-digit', month: 'short', year: 'numeric' })}
                     </p>
                     {order.notaVenta && (
@@ -115,7 +115,7 @@ export const TablaOrdenes: React.FC<TablaOrdenesProps> = ({
                   {/* Trabajo a realizar / falla reportada */}
                   <td className="px-4 md:px-5 py-3.5 max-w-[220px]">
                     <p className="text-sm text-surface-700 leading-snug line-clamp-2 dark:text-gray-300">
-                      {order.repair.reportedIssue || <span className="text-surface-400 dark:text-gray-500">Sin especificar</span>}
+                      {order.repair.reportedIssue || <span className="text-surface-500 dark:text-gray-400">Sin especificar</span>}
                     </p>
                   </td>
 
@@ -155,7 +155,7 @@ export const TablaOrdenes: React.FC<TablaOrdenesProps> = ({
                         onClick={() => onPhotos(order)}
                         className={`${actionBtn} relative ${fotos > 0
                           ? 'text-primary-600 hover:bg-primary-50 dark:text-blue-400 dark:hover:bg-blue-950/30'
-                          : 'text-surface-400 hover:text-surface-900 hover:bg-surface-100 dark:text-gray-500 dark:hover:text-gray-100 dark:hover:bg-gray-800'}`}
+                          : 'text-surface-500 hover:text-surface-900 hover:bg-surface-100 dark:text-gray-400 dark:hover:text-gray-100 dark:hover:bg-gray-800'}`}
                         title={fotos > 0 ? `Evidencias (${fotos})` : 'Cargar fotos'}
                       >
                         <Camera className="w-4 h-4" />
@@ -174,21 +174,21 @@ export const TablaOrdenes: React.FC<TablaOrdenesProps> = ({
                       </button>
                       <button
                         onClick={() => onPrint(order)}
-                        className={`${actionBtn} text-surface-400 hover:text-surface-900 hover:bg-surface-100 dark:text-gray-500 dark:hover:text-gray-100 dark:hover:bg-gray-800`}
+                        className={`${actionBtn} text-surface-500 hover:text-surface-900 hover:bg-surface-100 dark:text-gray-400 dark:hover:text-gray-100 dark:hover:bg-gray-800`}
                         title="Imprimir ticket / nota"
                       >
                         <Printer className="w-4 h-4" />
                       </button>
                       <button
                         onClick={() => onEdit(order)}
-                        className={`${actionBtn} text-surface-400 hover:text-surface-900 hover:bg-surface-100 dark:text-gray-500 dark:hover:text-gray-100 dark:hover:bg-gray-800`}
+                        className={`${actionBtn} text-surface-500 hover:text-surface-900 hover:bg-surface-100 dark:text-gray-400 dark:hover:text-gray-100 dark:hover:bg-gray-800`}
                         title="Editar registro"
                       >
                         <Edit2 className="w-4 h-4" />
                       </button>
                       <button
                         onClick={() => onDelete(order)}
-                        className={`${actionBtn} text-surface-400 hover:text-danger-600 hover:bg-danger-50 dark:text-gray-500 dark:hover:text-red-400 dark:hover:bg-red-950/30`}
+                        className={`${actionBtn} text-surface-500 hover:text-danger-600 hover:bg-danger-50 dark:text-gray-400 dark:hover:text-red-400 dark:hover:bg-red-950/30`}
                         title="Eliminar registro"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -205,7 +205,7 @@ export const TablaOrdenes: React.FC<TablaOrdenesProps> = ({
                   <div className="flex flex-col items-center justify-center gap-3">
                     <Smartphone className="w-10 h-10 text-surface-300 dark:text-gray-700" />
                     <p className="text-sm text-surface-500 dark:text-gray-400">Sin correspondencias encontradas</p>
-                    <p className="text-xs text-surface-400 dark:text-gray-500">Probá ajustando los criterios de búsqueda o los filtros.</p>
+                    <p className="text-xs text-surface-500 dark:text-gray-400">Probá ajustando los criterios de búsqueda o los filtros.</p>
                   </div>
                 </td>
               </tr>

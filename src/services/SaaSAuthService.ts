@@ -89,13 +89,21 @@ export const AuthService = {
 
     if (error) {
       if (error.message.includes('Invalid login credentials')) {
-        // fn_record_login_attempt cuenta el intento fallido y tira su propia
-        // excepción con el mensaje de "N intentos restantes" o "bloqueado".
-        const { error: attemptError } = await supabase.rpc('fn_record_login_attempt', {
+        // fn_record_login_attempt cuenta el intento fallido y devuelve el
+        // estado como jsonb. (Antes hacía RAISE, lo que revertía el conteo
+        // y el bloqueo nunca se activaba.)
+        const { data: intento } = await supabase.rpc('fn_record_login_attempt', {
           p_email: cleanEmail,
           p_exito: false,
         });
-        throw new Error(attemptError?.message || 'Correo o contraseña incorrectos.');
+        const r = intento as { bloqueado?: boolean; minutos?: number; restantes?: number } | null;
+        if (r?.bloqueado) {
+          throw new Error(`Cuenta bloqueada temporalmente. Intentá de nuevo en ${r.minutos} minutos.`);
+        }
+        if (typeof r?.restantes === 'number') {
+          throw new Error(`Correo o contraseña incorrectos. ${r.restantes} intento(s) restante(s) antes del bloqueo temporal.`);
+        }
+        throw new Error('Correo o contraseña incorrectos.');
       }
       console.error('[AuthService.login] Error:', error.message);
       throw new Error('Error de autenticación');

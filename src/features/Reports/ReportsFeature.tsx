@@ -325,7 +325,7 @@ export const ReportsFeature: React.FC = () => {
                   </AreaChart>
                 </ResponsiveContainer>
               ) : (
-                <div className="h-full flex items-center justify-center text-surface-400 dark:text-gray-600">
+                <div className="h-full flex items-center justify-center text-surface-500 dark:text-gray-400">
                   <div className="text-center">
                     <BarChart3 className="w-10 h-10 mx-auto mb-3 opacity-40" />
                     <p className="text-sm text-surface-500 dark:text-gray-400">No hay datos para mostrar en este mes</p>
@@ -388,7 +388,7 @@ export const ReportsFeature: React.FC = () => {
                   <tr>
                     <td colSpan={5} className="px-6 py-20 text-center">
                       <div className="w-12 h-12 bg-surface-100 rounded-full flex items-center justify-center mx-auto mb-4 dark:bg-gray-800">
-                        <BarChart3 className="w-5 h-5 text-surface-400 dark:text-gray-500" />
+                        <BarChart3 className="w-5 h-5 text-surface-500 dark:text-gray-400" />
                       </div>
                       <h4 className="text-base font-semibold text-surface-900 dark:text-gray-100">Sin movimientos</h4>
                       <p className="text-sm text-surface-500 mt-1 dark:text-gray-400">No se registraron movimientos en esta fecha.</p>

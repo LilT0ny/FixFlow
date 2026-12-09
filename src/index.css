@@ -170,3 +170,36 @@ input[type="date"], input[type="month"] {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Accesibilidad: foco visible al navegar con teclado (los componentes que
+   definen su propio anillo con utilidades lo sobrescriben). */
+@layer base {
+  :where(a, button, summary, [role="tab"], [tabindex]:not([tabindex="-1"]), input[type="checkbox"], input[type="radio"]):focus-visible {
+    outline: 2px solid var(--color-primary-600);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  html.dark :where(a, button, summary, [role="tab"], [tabindex]:not([tabindex="-1"]), input[type="checkbox"], input[type="radio"]):focus-visible {
+    outline-color: var(--color-primary-400);
+  }
+}
+
+/* Páginas legales */
+.legal-prose { color: var(--color-surface-700); font-size: 0.9375rem; line-height: 1.7; }
+.legal-prose > * + * { margin-top: 1rem; }
+.legal-prose h2 { margin-top: 2rem; font-size: 1.125rem; font-weight: 600; color: var(--color-surface-900); }
+.legal-prose h3 { margin-top: 1.25rem; font-size: 1rem; font-weight: 600; color: var(--color-surface-900); }
+.legal-prose h2:first-child { margin-top: 0; }
+.legal-prose ul { list-style: disc; padding-left: 1.25rem; }
+.legal-prose ol { list-style: decimal; padding-left: 1.25rem; }
+.legal-prose li + li { margin-top: 0.375rem; }
+.legal-prose a { color: var(--color-primary-700); text-decoration: underline; text-underline-offset: 2px; }
+.legal-prose table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.legal-prose th, .legal-prose td { border: 1px solid var(--color-surface-200); padding: 0.5rem 0.625rem; text-align: left; vertical-align: top; }
+.legal-prose th { background: var(--color-surface-50); font-weight: 600; color: var(--color-surface-900); }
+.legal-prose code { font-size: 0.8125rem; }
+html.dark .legal-prose { color: #d1d5db; }
+html.dark .legal-prose h2, html.dark .legal-prose h3, html.dark .legal-prose th { color: #f3f4f6; }
+html.dark .legal-prose a { color: var(--color-primary-400); }
+html.dark .legal-prose th, html.dark .legal-prose td { border-color: #374151; }
+html.dark .legal-prose th { background: #111827; }

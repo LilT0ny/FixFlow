@@ -1,6 +1,7 @@
 // src/services/StorageService.ts
 import { supabase } from '../lib/supabase';
 import { AuthService } from './SaaSAuthService';
+import { compressImage } from '../utils/compressImage';
 
 const STORAGE_BUCKET = 'evidencias';
 
@@ -15,9 +16,67 @@ function tenantFolder(): string {
 }
 
 /**
- * Sube una imagen a Supabase Storage y devuelve la URL pública
+ * El bucket `evidencias` es privado: en la base se guarda la RUTA del archivo
+ * (`{tenant_id}/...`), no una URL. Para mostrar una foto se pide una URL
+ * firmada temporal con `getPhotoDisplayUrls`. Las referencias antiguas con
+ * URL pública siguen funcionando porque `photoPath` extrae la ruta de ellas.
  */
-export const uploadPhoto = async (file: File, orderId?: string, stage?: string): Promise<string> => {
+const SIGNED_URL_TTL_SECONDS = 60 * 60;
+
+/** Ruta dentro del bucket, o null si la referencia no es de Storage (base64, blob). */
+export function photoPath(ref: string): string | null {
+  if (!ref || ref.startsWith('data:') || ref.startsWith('blob:')) return null;
+  if (!/^https?:\/\//i.test(ref)) return ref;
+  const marker = `/${STORAGE_BUCKET}/`;
+  const idx = ref.indexOf(marker);
+  if (idx < 0) return null;
+  const path = ref.slice(idx + marker.length).split('?')[0];
+  try {
+    return decodeURIComponent(path);
+  } catch {
+    return path;
+  }
+}
+
+/**
+ * Devuelve, para cada referencia, una URL que se puede usar en <img>.
+ * Las rutas de Storage se firman por una hora; el resto se devuelve igual.
+ */
+export const getPhotoDisplayUrls = async (refs: string[]): Promise<Record<string, string>> => {
+  const result: Record<string, string> = {};
+  const byPath = new Map<string, string[]>();
+
+  for (const ref of refs) {
+    const path = photoPath(ref);
+    if (!path) {
+      result[ref] = ref;
+      continue;
+    }
+    byPath.set(path, [...(byPath.get(path) ?? []), ref]);
+  }
+  if (byPath.size === 0) return result;
+
+  const { data, error } = await supabase.storage
+    .from(STORAGE_BUCKET)
+    .createSignedUrls([...byPath.keys()], SIGNED_URL_TTL_SECONDS);
+
+  if (error) {
+    console.error('Error firmando URLs de evidencias:', error);
+    return result;
+  }
+  for (const item of data ?? []) {
+    if (!item.path || !item.signedUrl) continue;
+    for (const ref of byPath.get(item.path) ?? []) result[ref] = item.signedUrl;
+  }
+  return result;
+};
+
+/**
+ * Sube una imagen a Supabase Storage y devuelve su ruta dentro del bucket
+ * (lo que se guarda en `fotos_evidencia.url_foto`).
+ */
+export const uploadPhoto = async (original: File, orderId?: string, stage?: string): Promise<string> => {
+  const file = await compressImage(original);
   const timestamp = Date.now();
   const randomId = Math.random().toString(36).substring(2, 8);
   const extension = file.name.split('.').pop() || 'jpg';
@@ -36,15 +95,7 @@ export const uploadPhoto = async (file: File, orderId?: string, stage?: string):
     throw new Error(`Error al subir la foto: ${error.message}`);
   }
 
-  const { data: urlData } = supabase.storage
-    .from(STORAGE_BUCKET)
-    .getPublicUrl(fileName);
-
-  if (!urlData?.publicUrl) {
-    throw new Error('No se pudo obtener la URL de la foto');
-  }
-
-  return urlData.publicUrl;
+  return fileName;
 };
 
 /**
@@ -62,16 +113,14 @@ export const uploadPhotos = async (files: File[], orderId?: string): Promise<str
 };
 
 /**
- * Elimina una foto de Supabase Storage usando su URL.
- * El path dentro del bucket incluye la carpeta del tenant.
+ * Elimina una foto de Supabase Storage a partir de su referencia
+ * (ruta o URL antigua). El path incluye la carpeta del tenant.
  */
-export const deletePhoto = async (photoUrl: string): Promise<void> => {
-  const marker = `/${STORAGE_BUCKET}/`;
-  const idx = photoUrl.indexOf(marker);
-  const filePath = idx >= 0 ? photoUrl.slice(idx + marker.length) : '';
+export const deletePhoto = async (photoRef: string): Promise<void> => {
+  const filePath = photoPath(photoRef);
 
   if (!filePath) {
-    console.warn('Could not extract file path from URL:', photoUrl);
+    console.warn('La foto no está en Storage (base64 u origen desconocido)');
     return;
   }
 
@@ -115,12 +164,4 @@ export const checkStorageBucket = async (): Promise<boolean> => {
   }
 };
 
-/**
- * Descarga una foto desde URL y la convierte a File
- * Útil para re-subir fotos existentes
- */
-export const urlToFile = async (url: string, fileName: string): Promise<File> => {
-  const response = await fetch(url);
-  const blob = await response.blob();
-  return new File([blob], fileName, { type: blob.type || 'image/jpeg' });
-};
+

@@ -104,7 +104,7 @@ export const ChangePassword = () => {
           <div>
             <label htmlFor="new-password" className="block text-sm font-medium text-surface-700 mb-1.5 dark:text-gray-300">Nueva contraseña</label>
             <div className="relative group">
-              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-surface-400 group-focus-within:text-primary-600 transition-colors duration-150 dark:text-gray-500 dark:group-focus-within:text-blue-400">
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-surface-500 group-focus-within:text-primary-600 transition-colors duration-150 dark:text-gray-400 dark:group-focus-within:text-blue-400">
                 <Lock className="h-4 w-4" />
               </div>
               <input
@@ -121,8 +121,9 @@ export const ChangePassword = () => {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-surface-400 hover:text-surface-600 transition-colors duration-150 dark:text-gray-500 dark:hover:text-gray-300"
-                tabIndex={-1}
+                className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-surface-500 hover:text-surface-600 transition-colors duration-150 dark:text-gray-400 dark:hover:text-gray-300"
+                aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                aria-pressed={showPassword}
               >
                 {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
               </button>
@@ -132,7 +133,7 @@ export const ChangePassword = () => {
           <div>
             <label htmlFor="confirm-password" className="block text-sm font-medium text-surface-700 mb-1.5 dark:text-gray-300">Repetir contraseña</label>
             <div className="relative group">
-              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-surface-400 group-focus-within:text-primary-600 transition-colors duration-150 dark:text-gray-500 dark:group-focus-within:text-blue-400">
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-surface-500 group-focus-within:text-primary-600 transition-colors duration-150 dark:text-gray-400 dark:group-focus-within:text-blue-400">
                 <Lock className="h-4 w-4" />
               </div>
               <input

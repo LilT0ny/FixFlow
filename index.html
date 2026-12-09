@@ -3,12 +3,39 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/FixFlowIsologo.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <title>FixFlow</title>
+  <title>FixFlow · Gestión para talleres de reparación</title>
+  <meta name="description" content="FixFlow: sistema de gestión para talleres de reparación. Ingreso de equipos, seguimiento de órdenes, avisos por WhatsApp, caja y reportes." />
+  <meta name="theme-color" content="#0f172a" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Vista previa al compartir el enlace -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="FixFlow" />
+  <meta property="og:title" content="FixFlow · Gestión para talleres de reparación" />
+  <meta property="og:description" content="Ingreso de equipos, seguimiento de órdenes, avisos por WhatsApp, caja y reportes para talleres de reparación." />
+  <meta property="og:image" content="/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="es_EC" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Datos estructurados: solo hechos verificables (sin reseñas ni valoraciones) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "FixFlow",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "es",
+      "description": "Sistema de gestión para talleres de reparación: ingreso de equipos con ticket, seguimiento de órdenes por estados, avisos por WhatsApp, inventario, caja y reportes exportables a Excel."
+    }
+  </script>
 
   <!-- Aplica el tema guardado antes de pintar, para evitar el flash blanco en modo oscuro -->
   <script>
@@ -21,6 +48,7 @@
 </head>
 
 <body>
+  <noscript>FixFlow necesita JavaScript activado para funcionar.</noscript>
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>

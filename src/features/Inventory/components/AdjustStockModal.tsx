@@ -124,22 +124,22 @@ export const AdjustStockModal: React.FC<AdjustStockModalProps> = ({ repuesto, on
           <div>
             <p className="text-xs font-medium text-surface-500 mb-2 dark:text-gray-400">Últimos movimientos</p>
             {loadingMovs ? (
-              <p className="text-xs text-surface-400 dark:text-gray-500">Cargando...</p>
+              <p className="text-xs text-surface-500 dark:text-gray-400">Cargando...</p>
             ) : movimientos.length === 0 ? (
-              <p className="text-xs text-surface-400 dark:text-gray-500">Sin movimientos todavía.</p>
+              <p className="text-xs text-surface-500 dark:text-gray-400">Sin movimientos todavía.</p>
             ) : (
               <div className="space-y-1.5 max-h-40 overflow-y-auto">
                 {movimientos.map(m => (
                   <div key={m.id} className="flex items-center justify-between text-xs py-1.5 border-b border-surface-100 dark:border-gray-800">
                     <div className="min-w-0">
                       <span className="font-medium text-surface-700 dark:text-gray-300">{TIPO_LABEL[m.tipo]}</span>
-                      <span className="text-surface-500 dark:text-gray-500"> · {m.motivo}</span>
+                      <span className="text-surface-500 dark:text-gray-400"> · {m.motivo}</span>
                     </div>
                     <div className="flex items-center gap-2 shrink-0 ml-2">
                       <span className={m.tipo === 'salida' ? 'text-danger-600 dark:text-red-400' : 'text-success-600 dark:text-emerald-400'}>
                         {m.tipo === 'salida' ? '-' : '+'}{m.cantidad}
                       </span>
-                      <span className="text-surface-400 dark:text-gray-500">{new Date(m.createdAt).toLocaleDateString()}</span>
+                      <span className="text-surface-500 dark:text-gray-400">{new Date(m.createdAt).toLocaleDateString()}</span>
                     </div>
                   </div>
                 ))}

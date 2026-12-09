@@ -94,7 +94,7 @@ export const SessionsPage: React.FC = () => {
                         onClick={() => toggleExpand(g.tenantId)}
                         className="cursor-pointer hover:bg-surface-50 transition-colors duration-150 dark:hover:bg-gray-800/60"
                       >
-                        <td className="px-4 md:px-6 py-3.5 text-surface-400 dark:text-gray-500">
+                        <td className="px-4 md:px-6 py-3.5 text-surface-500 dark:text-gray-400">
                           {isExpanded ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
                         </td>
                         <td className="px-4 md:px-6 py-3.5 text-sm font-medium text-surface-900 dark:text-gray-100">
@@ -135,7 +135,7 @@ export const SessionsPage: React.FC = () => {
                                         <td className="pr-4 py-2 text-sm font-mono text-surface-600 dark:text-gray-400">
                                           {s.ip || '—'}
                                         </td>
-                                        <td className="pr-4 py-2 text-xs text-surface-500 truncate max-w-[240px] dark:text-gray-500">
+                                        <td className="pr-4 py-2 text-xs text-surface-500 truncate max-w-[240px] dark:text-gray-400">
                                           {s.userAgent || '—'}
                                         </td>
                                         <td className="py-2 text-sm text-surface-600 dark:text-gray-400">

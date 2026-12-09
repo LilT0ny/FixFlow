@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
+import { usePageMeta } from '../hooks/usePageMeta';
+import { LegalFooter } from '../components/legal/LegalFooter';
 import { CheckCircle2, Clock, MapPin, Wrench, PackageCheck, AlertCircle, Search, Loader2, XCircle } from 'lucide-react';
 
 interface PublicOrderStatus {
@@ -22,6 +24,9 @@ export const ClientStatus = () => {
   const [cedula, setCedula] = useState('');
   const [order, setOrder] = useState<PublicOrderStatus | null>(null);
   const [notFound, setNotFound] = useState(false);
+  const [blockedMinutes, setBlockedMinutes] = useState<number | null>(null);
+
+  usePageMeta('Estado de tu reparación', 'Consultá el estado de la reparación de tu equipo.');
   const [loading, setLoading] = useState(false);
 
   const handleSearch = async (e: React.FormEvent) => {
@@ -30,14 +35,18 @@ export const ClientStatus = () => {
 
     setLoading(true);
     setNotFound(false);
+    setBlockedMinutes(null);
     try {
       const { data, error } = await supabase.rpc('consultar_orden_publica', {
         p_numero: id,
         p_cedula: cedula.trim(),
       });
       if (error) throw error;
-      if (data) {
-        setOrder(data as PublicOrderStatus);
+      const res = data as (PublicOrderStatus & { error?: string; minutos?: number }) | null;
+      if (res?.error === 'bloqueado') {
+        setBlockedMinutes(res.minutos ?? 15);
+      } else if (res) {
+        setOrder(res);
       } else {
         setNotFound(true);
       }
@@ -71,7 +80,13 @@ export const ClientStatus = () => {
           </p>
 
           <form onSubmit={handleSearch} className="space-y-4">
+            <label htmlFor="cedula" className="block text-sm font-medium text-gray-700">
+              Número de documento (cédula, RUC o pasaporte)
+            </label>
             <input
+              id="cedula"
+              autoComplete="off"
+              maxLength={20}
               type="text"
               inputMode="numeric"
               required
@@ -82,8 +97,15 @@ export const ClientStatus = () => {
               disabled={loading}
             />
 
+            {blockedMinutes !== null && (
+              <div role="alert" className="p-3 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-sm flex items-center gap-2.5">
+                <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                Demasiados intentos para esta orden. Probá de nuevo en {blockedMinutes} minuto(s).
+              </div>
+            )}
+
             {notFound && (
-              <div className="p-3 rounded-lg bg-red-50 border border-red-100 text-red-700 text-sm flex items-center gap-2.5">
+              <div role="alert" className="p-3 rounded-lg bg-red-50 border border-red-100 text-red-700 text-sm flex items-center gap-2.5">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 No encontramos una orden con esos datos. Verificá el número y la cédula.
               </div>
@@ -99,10 +121,11 @@ export const ClientStatus = () => {
           </form>
         </div>
 
-        <div className="mt-8 flex flex-col items-center gap-2 text-gray-400 text-xs">
-          <img src="/FixFlow.svg" alt="FixFlow Logo" className="h-8 opacity-50" />
-          <span>Impulsado por FixFlow &copy; {new Date().getFullYear()}</span>
+        <div className="mt-8 flex flex-col items-center gap-2 text-gray-600 text-xs">
+          <img src="/logo-fixflow.webp" alt="FixFlow" width={96} height={54} className="h-12 w-auto" />
+          <span>Sistema de gestión del taller provisto por FixFlow</span>
         </div>
+        <LegalFooter className="mt-6 max-w-md text-center [&_ul]:justify-center" />
       </div>
     );
   }
@@ -118,10 +141,10 @@ export const ClientStatus = () => {
         <div className="bg-blue-600 px-6 sm:px-10 py-8 text-white text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
             <h1 className="text-2xl font-semibold tracking-tight mb-1">Estado de reparación</h1>
-            <p className="text-blue-100">Orden #{order.numero_orden} · {order.taller}</p>
+            <p className="text-white">Orden #{order.numero_orden} · {order.taller}</p>
           </div>
           <div className="bg-white/15 px-4 py-2 rounded-lg text-center">
-            <span className="block text-xs text-blue-100 mb-0.5">Fecha de ingreso</span>
+            <span className="block text-xs text-white mb-0.5">Fecha de ingreso</span>
             <span className="font-semibold text-lg">{new Date(order.creado).toLocaleDateString()}</span>
           </div>
         </div>
@@ -165,7 +188,7 @@ export const ClientStatus = () => {
                   const isCurrent = index === currentStepIndex;
                   const fecha = order.historial?.find(h => h.estado === step.status)?.fecha;
 
-                  let iconBg = 'bg-white border-2 border-gray-200 text-gray-400';
+                  let iconBg = 'bg-white border-2 border-gray-200 text-gray-500';
                   if (isCompleted) iconBg = 'bg-blue-600 text-white';
                   if (isCurrent) iconBg = 'bg-blue-600 text-white ring-4 ring-blue-100';
 
@@ -175,13 +198,13 @@ export const ClientStatus = () => {
                         <step.icon className="w-4 h-4" strokeWidth={isCurrent ? 3 : 2} />
                       </span>
 
-                      <div className={`transition-opacity duration-300 ${isCompleted ? 'opacity-100' : 'opacity-40'}`}>
-                        <h4 className={`text-base font-semibold ${isCurrent ? 'text-blue-600' : 'text-gray-900'}`}>
+                      <div>
+                        <h4 className={`text-base font-semibold ${isCurrent ? 'text-blue-700' : isCompleted ? 'text-gray-900' : 'text-gray-500'}`}>
                           {step.label}
                         </h4>
                         <p className="text-sm text-gray-500 mt-0.5">{step.desc}</p>
                         {isCompleted && fecha && (
-                          <p className="text-xs text-gray-400 mt-1">{new Date(fecha).toLocaleString()}</p>
+                          <p className="text-xs text-gray-500 mt-1">{new Date(fecha).toLocaleString()}</p>
                         )}
                       </div>
                     </div>
@@ -194,14 +217,11 @@ export const ClientStatus = () => {
         </div>
       </div>
 
-      <div className="mt-8 flex flex-col items-center gap-2 text-gray-400 text-xs pb-12">
-        <img
-          src="/FixFlow.svg"
-          alt="FixFlow Logo"
-          className="h-8 opacity-50 hover:opacity-90 transition-opacity duration-300"
-        />
-        <span>Impulsado por FixFlow &copy; {new Date().getFullYear()}</span>
+      <div className="mt-8 flex flex-col items-center gap-2 text-gray-600 text-xs pb-6">
+        <img src="/logo-fixflow.webp" alt="FixFlow" width={96} height={54} className="h-12 w-auto" />
+        <span>Sistema de gestión del taller provisto por FixFlow</span>
       </div>
+      <LegalFooter className="max-w-2xl px-4 pb-10 text-center [&_ul]:justify-center" />
     </div>
   );
 };
